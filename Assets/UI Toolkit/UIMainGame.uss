@@ -1,0 +1,28 @@
+:root {
+	
+}
+
+.unity-label {
+	opacity; 1;
+	color; black;
+}
+
+#root-container {
+     flex-direction: row;
+}
+
+
+#score-container {
+	opacity: 0.1;
+	background: red;
+}
+
+
+#option-container {
+	flex-direction: row-reverse;
+}
+
+#game-quit-button {
+	width: 200px;
+	height: 200px;
+}

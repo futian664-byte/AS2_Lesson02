@@ -4,8 +4,9 @@ public class Bullet : MonoBehaviour
 {
     void Update()
     {
-        float zSpeed = 5 * Time.deltaTime;
-        transform.Translate(0, 0, zSpeed);
+        float speed = 5 * Time.deltaTime;
+
+        transform.Translate(0, 0, speed);
     }
 
     void Start()

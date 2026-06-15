@@ -3,10 +3,20 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    [Header("*** 移動値の設定 ***")]
+    private Vector3 inputMoveVelocity;
+
     [Header("** Shot Settings **")]
     public Transform shotPoint;
     public GameObject bulletPrefab;
-    
+
+    [Header("*** 回転軸の設定 ***")]
+    public GameObject lookAxis;
+    public GameObject gyroAxis;
+
+    private Vector3 lookAngles;
+    private float gyroAngle;
+
     void Start()
     {
 
@@ -14,7 +24,21 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-        
+        // 回転処理
+        lookAngles.x += inputMoveVelocity.y;
+        lookAngles.y += inputMoveVelocity.x;
+
+        // 回転制限
+        lookAngles.x = Mathf.Clamp(lookAngles.x, -15, 15);
+        lookAngles.y = Mathf.Clamp(lookAngles.y, -15, 15);
+        gyroAngle = Mathf.Clamp(gyroAngle, -15, 15);
+
+        // 回転適用
+        lookAxis.transform.eulerAngles = lookAngles;
+        gyroAxis.transform.eulerAngles = new Vector3(0, 0, gyroAngle);
+
+        lookAngles = Vector3.Lerp(lookAngles, Vector3.zero, Time.deltaTime);
+        gyroAngle = Mathf.Lerp(gyroAngle, 0, Time.deltaTime * 3);
     }
 
     public void OnMove(InputValue value)
@@ -26,7 +50,11 @@ public class Player : MonoBehaviour
             input.y,
             0);
 
-        transform.Translate(move);
+        // 入力保存
+        inputMoveVelocity = move;
+
+        // 移動
+        transform.Translate(move * Time.deltaTime * 100f);
 
         // 移動制限
         Vector3 pos = transform.position;
