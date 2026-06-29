@@ -35,14 +35,43 @@ public class UiMainGame : MonoBehaviour
     }
 
     // 中身が空でも {} をしっかり付ける
-    public void OnClicked()
+    void OnEnable()
     {
-        // ボタンを押した時の処理をここに書くか、使わないなら消してもOK
-    }
+        if (uid == null) uid = GetComponent<UIDocument>();
 
-    // Update is called once per frame
-    void Update()
-    {
+        if (uid != null)
+        {
+            _root = uid.rootVisualElement;
 
+            // --- スコアテキストの取得とチェック ---
+            _scoreText = _root.Q<Label>("score-label");
+            if (_scoreText != null)
+            {
+                _scoreText.text = "ここにスコアの文字列を表示する。";
+            }
+            else
+            {
+                Debug.LogWarning("【デバッグ】'score-label' という名前のLabelが見つかりません！");
+            }
+
+            // --- 終了ボタンの取得とチェック ---
+            _gameQuitButton = _root.Q<Button>("game-quit-button");
+            if (_gameQuitButton != null)
+            {
+                _gameQuitButton.clicked += () =>
+                {
+                    Debug.Log("ゲーム終了");
+#if UNITY_EDITOR
+                    UnityEditor.EditorApplication.isPlaying = false;
+#else
+                Application.Quit();
+#endif
+                };
+            }
+            else
+            {
+                Debug.LogWarning("【デバッグ】'game-quit-button' という名前のButtonが見つかりません！");
+            }
+        }
     }
 }
